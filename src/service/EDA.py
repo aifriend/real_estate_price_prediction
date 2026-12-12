@@ -15,8 +15,7 @@ from sklearn.cluster import KMeans
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.manifold import TSNE
 from sklearn.mixture import GaussianMixture
-from sklearn.preprocessing import LabelEncoder
-from transformers import BertTokenizer, BertModel
+from transformers import BertModel, BertTokenizer
 
 from src.review_etl_pipeline import process_full_reviews
 from src.service.EmbeddingService import EmbeddingService
@@ -108,7 +107,7 @@ class EDA:
             listing_embeddings = []
             listing_keys = []
             listing_reviews = dict()
-            for idx, (index, row) in enumerate(grouped_df.iterrows()):
+            for idx, (_index, row) in enumerate(grouped_df.iterrows()):
                 reviews = row['comments'][:30]  # Limit the number of reviews
                 if contains_nan(reviews):
                     continue
@@ -325,7 +324,7 @@ class EDA:
             listings_df[listings_df['review_category'] == 'High']['price'],
             listings_df[listings_df['review_category'] == 'Very High']['price']
         )
-        logger.info(f"ANOVA test results:")
+        logger.info("ANOVA test results:")
         logger.info(f"F-statistic: {f_statistic:.2f}")
         logger.info(f"p-value: {p_value:.4f}")
 
@@ -574,7 +573,7 @@ class EDA:
         folium_map = folium.Map(location=map_center, zoom_start=map_zoom)
 
         # Add property locations as markers to the map
-        for idx, row in property_gdf.iterrows():
+        for _idx, row in property_gdf.iterrows():
             location = [row.geometry.centroid.y, row.geometry.centroid.x]
             popup_text = (f"Property Neighbourhood Location: {row['neighbourhood']}<br>"
                           f"Property Neighbourhood Area: {row['neighbourhood_group']}")

@@ -69,7 +69,7 @@ def get_geodata_map(df) -> None:
     folium_map = folium.Map(location=map_center, zoom_start=map_zoom)
 
     # Add property locations as markers to the map
-    for idx, row in df.iterrows():
+    for _idx, row in df.iterrows():
         location = [row.geometry.centroid.y, row.geometry.centroid.x]
         popup_text = (f"Property Neighbourhood Location: {row['neighbourhood']}<br>"
                       f"Property Neighbourhood Area: {row['neighbourhood_group']}")

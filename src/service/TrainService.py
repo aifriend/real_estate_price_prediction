@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import List, Any
+from typing import Any
 
 import numpy as np
 import seaborn as sns
@@ -7,16 +7,11 @@ from gensim.models import Word2Vec
 from matplotlib import pyplot as plt
 from pandas import DataFrame
 from sklearn.cluster import KMeans
-from sklearn.ensemble import GradientBoostingRegressor
-from sklearn.ensemble import RandomForestRegressor
-from sklearn.linear_model import LinearRegression
-from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import mean_squared_error, r2_score
-from sklearn.metrics import silhouette_score
-from sklearn.model_selection import GridSearchCV, KFold
-from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import LabelEncoder
-from sklearn.preprocessing import StandardScaler
+from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
+from sklearn.linear_model import LinearRegression, LogisticRegression
+from sklearn.metrics import mean_squared_error, r2_score, silhouette_score
+from sklearn.model_selection import GridSearchCV, KFold, train_test_split
+from sklearn.preprocessing import LabelEncoder, StandardScaler
 from sklearn.tree import DecisionTreeRegressor
 from xgboost import XGBRegressor
 
@@ -28,7 +23,7 @@ from src.service.RentalLogger import logger
 class TrainService:
 
     @staticmethod
-    def rmse(model: object, y_true: List, y_pred: List) -> float:
+    def rmse(model: object, y_true: list, y_pred: list) -> float:
         """
         Calculate the Root Mean Squared Error (RMSE) between the true and predicted values.
 
@@ -45,7 +40,7 @@ class TrainService:
         return result
 
     @staticmethod
-    def mape(model: object, y_true: List, y_pred: List) -> float:
+    def mape(model: object, y_true: list, y_pred: list) -> float:
         """
         Calculate the Mean Absolute Percentage Error (MAPE) between the true and predicted values.
 
@@ -63,7 +58,7 @@ class TrainService:
         return result
 
     @staticmethod
-    def r2(model: object, y_true: List, y_pred: List) -> float:
+    def r2(model: object, y_true: list, y_pred: list) -> float:
         """
         Calculate the R-squared (R²) value between the true and predicted values.
 
@@ -199,7 +194,7 @@ class TrainService:
 
     @staticmethod
     def train_reviews_by_score(rev_df: DataFrame, project_dir: Path, parent: int = 0) -> (
-            LogisticRegression, EmbeddingService, List, List):
+            LogisticRegression, EmbeddingService, list, list):
         """
         The following code is used for text clustering and documents embedding. We want to represent reviews
         as vectors representation to be able to apply clustering algorithms to detect topics. Reviews are
@@ -320,7 +315,7 @@ class TrainService:
         return best_model, best_score, best_param
 
     @staticmethod
-    def train(X_train, X_test, y_train, y_test, project_dir: Path) -> (XGBRegressor, List):
+    def train(X_train, X_test, y_train, y_test, project_dir: Path) -> (XGBRegressor, list):
         """
         Train the model
 
