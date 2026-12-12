@@ -1,5 +1,4 @@
 """Tests for the listing ETL and data helpers, using tiny synthetic frames."""
-import gzip
 
 import pandas as pd
 import pytest
